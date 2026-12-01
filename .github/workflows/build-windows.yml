@@ -1,0 +1,19 @@
+name: Build Windows EXE
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pygame pyinstaller
+      - run: pyinstaller --noconfirm --onefile --windowed --icon icone.ico --add-data "jeu2.py;." --add-data "voir_scores.py;." --add-data "joueur.png;." --add-data "meilleurs_scores.py;." maitre.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jeu-windows
+          path: dist/maitre.exe
